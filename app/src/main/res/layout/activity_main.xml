@@ -1,131 +1,151 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://android.com"
-    xmlns:app="http://android.com"
-    xmlns:tools="http://android.com"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#0B0D12"
     android:padding="28dp"
     tools:context=".MainActivity">
 
+    <!-- Cabeçalho -->
     <LinearLayout
         android:id="@+id/headerContainer"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:gravity="center"
+        android:layout_marginBottom="24dp"
+        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintEnd_toEndOf="parent">
 
         <TextView
             android:id="@+id/tvTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:letterSpacing="0.08"
             android:text="DEVOUR MOBILE LAUNCHER"
-            android:textColor="#F4F4F6"
-            android:textSize="26sp"
-            android:textStyle="bold" />
+            android:textColor="#FFFFFF"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.08"
+            android:gravity="center" />
 
         <TextView
             android:id="@+id/tvSubtitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="8dp"
             android:text="Selecione o diretório contendo DEVOUR.exe e DEVOUR_Data"
-            android:textColor="#9AA0AC"
-            android:textSize="14sp" />
+            android:textColor="#A0A5B1"
+            android:textSize="14sp"
+            android:gravity="center" />
+
     </LinearLayout>
 
+    <!-- Cartão de status -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardStatus"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
-        app:cardBackgroundColor="#151922"
-        app:cardCornerRadius="12dp"
-        app:cardElevation="0dp"
-        app:layout_constraintBottom_toTopOf="@+id/actionsContainer"
-        app:layout_constraintEnd_toEndOf="parent"
+        app:cardBackgroundColor="#171B24"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="4dp"
+        app:strokeColor="#303642"
+        app:strokeWidth="1dp"
+        app:layout_constraintTop_toBottomOf="@id/headerContainer"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/headerContainer"
-        app:strokeColor="#262C3A"
-        app:strokeWidth="1dp">
+        app:layout_constraintEnd_toEndOf="parent">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:padding="24dp">
 
             <TextView
                 android:id="@+id/tvFolderLabel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="PASTA SELECIONADA"
-                android:textColor="#7D8597"
-                android:textSize="11sp"
-                android:textStyle="bold" />
+                android:textColor="#C62828"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.12" />
 
             <TextView
                 android:id="@+id/tvSelectedPath"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:ellipsize="middle"
-                android:singleLine="true"
+                android:layout_marginTop="12dp"
                 android:text="Nenhuma pasta selecionada"
-                android:textColor="#E2E6EE"
-                android:textSize="15sp" />
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:ellipsize="middle"
+                android:maxLines="2" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="18dp"
+                android:layout_marginBottom="18dp"
+                android:background="#303642" />
 
             <TextView
                 android:id="@+id/tvValidationStatus"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
                 android:text="Aguardando seleção da pasta do jogo..."
-                android:textColor="#9AA0AC"
-                android:textSize="13sp" />
+                android:textColor="#A0A5B1"
+                android:textSize="14sp" />
+
         </LinearLayout>
+
     </com.google.android.material.card.MaterialCardView>
 
+    <!-- Botões de ação -->
     <LinearLayout
         android:id="@+id/actionsContainer"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:gravity="end|center_vertical"
         android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginTop="24dp"
+        android:weightSum="2"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSelectFolder"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="wrap_content"
-            android:layout_height="54dp"
-            android:layout_marginEnd="16dp"
-            android:paddingHorizontal="24dp"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="12dp"
             android:text="Selecionar Pasta do Jogo"
             android:textAllCaps="false"
-            android:textColor="#F4F4F6"
-            android:textSize="15sp"
+            android:textSize="14sp"
+            android:textColor="#FFFFFF"
             app:cornerRadius="10dp"
-            app:strokeColor="#3A4254" />
+            app:backgroundTint="#303642" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnLaunchGame"
-            android:layout_width="wrap_content"
-            android:layout_height="54dp"
-            android:backgroundTint="#C62828"
-            android:enabled="false"
-            android:paddingHorizontal="32dp"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
             android:text="INICIAR JOGO"
-            android:textColor="#FFFFFF"
-            android:textSize="15sp"
+            android:enabled="false"
+            android:textSize="14sp"
             android:textStyle="bold"
-            app:cornerRadius="10dp" />
+            android:textColor="#FFFFFF"
+            app:cornerRadius="10dp"
+            app:backgroundTint="#C62828" />
+
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
